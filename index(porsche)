@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porsche Scrollytelling</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:'Inter',sans-serif;
+    background:#000;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* Section */
+.panel{
+    height:100vh;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* Background image */
+.bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-size:cover;
+    background-position:center;
+    z-index:-1;
+    transform:scale(1);
+}
+
+/* Text */
+.content{
+    text-align:center;
+    max-width:700px;
+}
+
+h1{
+    font-size:60px;
+}
+
+p{
+    margin-top:20px;
+    color:#ccc;
+}
+
+/* CTA */
+.cta{
+    margin-top:30px;
+    padding:14px 30px;
+    border:1px solid white;
+    cursor:pointer;
+    display:inline-block;
+}
+
+/* Sticky CTA */
+.sticky{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:white;
+    color:black;
+    padding:12px 20px;
+    font-weight:bold;
+    z-index:999;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PANEL 1 -->
+<section class="panel">
+    <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1617814076367-b759c7d7e738');"></div>
+    <div class="content">
+        <h1>The New Porsche</h1>
+        <p>Not just a car. A statement of dominance.</p>
+    </div>
+</section>
+
+<!-- PANEL 2 -->
+<section class="panel">
+    <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70');"></div>
+    <div class="content">
+        <h1>650 Horsepower</h1>
+        <p>Feel the raw energy in every second.</p>
+    </div>
+</section>
+
+<!-- PANEL 3 -->
+<section class="panel">
+    <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1549921296-3a6b0e0f0a2b');"></div>
+    <div class="content">
+        <h1>Precision Control</h1>
+        <p>Engineered for those who demand perfection.</p>
+    </div>
+</section>
+
+<!-- PANEL 4 -->
+<section class="panel">
+    <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d');"></div>
+    <div class="content">
+        <h1>Luxury Interior</h1>
+        <p>Crafted to elevate every drive.</p>
+        <div class="cta">test drive</div>
+    </div>
+</section>
+
+<div class="sticky">Book Test Drive</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+const panels = document.querySelectorAll(".panel");
+
+panels.forEach((panel, i) => {
+
+    const bg = panel.querySelector(".bg");
+    const content = panel.querySelector(".content");
+
+    gsap.from(content,{
+        opacity:0,
+        y:100,
+        duration:1,
+        scrollTrigger:{
+            trigger:panel,
+            start:"top center",
+            end:"top top",
+            scrub:true
+        }
+    });
+
+    gsap.to(bg,{
+        scale:1.2,
+        scrollTrigger:{
+            trigger:panel,
+            start:"top bottom",
+            end:"bottom top",
+            scrub:true
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>
